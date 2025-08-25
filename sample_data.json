@@ -1,0 +1,406 @@
+{
+  "authors": [
+    {
+      "name": "Harper Lee",
+      "biography": "American novelist widely known for To Kill a Mockingbird."
+    },
+    {
+      "name": "George Orwell",
+      "biography": "English novelist and essayist, journalist and critic."
+    },
+    {
+      "name": "Jane Austen",
+      "biography": "English novelist known primarily for her six major novels."
+    },
+    {
+      "name": "F. Scott Fitzgerald",
+      "biography": "American novelist of the Jazz Age."
+    },
+    {
+      "name": "J.K. Rowling",
+      "biography": "British author, philanthropist, producer, and screenwriter."
+    },
+    {
+      "name": "J.D. Salinger",
+      "biography": "American writer known for his novel The Catcher in the Rye."
+    },
+    {
+      "name": "William Golding",
+      "biography": "British novelist, playwright, and poet."
+    },
+    {
+      "name": "J.R.R. Tolkien",
+      "biography": "English writer, poet, philologist, and academic."
+    },
+    {
+      "name": "Ray Bradbury",
+      "biography": "American author and screenwriter."
+    },
+    {
+      "name": "Charlotte Brontë",
+      "biography": "English novelist and poet."
+    },
+    {
+      "name": "Emily Brontë",
+      "biography": "English novelist and poet."
+    },
+    {
+      "name": "C.S. Lewis",
+      "biography": "British writer and lay theologian."
+    },
+    {
+      "name": "Aldous Huxley",
+      "biography": "English writer and philosopher."
+    },
+    {
+      "name": "Herman Melville",
+      "biography": "American novelist, short story writer, and poet."
+    },
+    {
+      "name": "Leo Tolstoy",
+      "biography": "Russian writer who is regarded as one of the greatest authors of all time."
+    },
+    {
+      "name": "Fyodor Dostoevsky",
+      "biography": "Russian novelist, philosopher, short story writer, essayist, and journalist."
+    },
+    {
+      "name": "Oscar Wilde",
+      "biography": "Irish poet and playwright."
+    },
+    {
+      "name": "Bram Stoker",
+      "biography": "Irish author best known for his 1897 Gothic horror novel Dracula."
+    },
+    {
+      "name": "Mary Shelley",
+      "biography": "English novelist who wrote the Gothic novel Frankenstein."
+    },
+    {
+      "name": "Agatha Christie",
+      "biography": "English writer known for her sixty-six detective novels."
+    }
+  ],
+  "publishers": [
+    {
+      "name": "J.B. Lippincott & Co.",
+      "address": "Philadelphia, PA",
+      "website": "https://www.harpercollins.com"
+    },
+    {
+      "name": "Secker & Warburg",
+      "address": "London, UK",
+      "website": "https://www.penguin.co.uk"
+    },
+    {
+      "name": "T. Egerton",
+      "address": "London, UK",
+      "website": ""
+    },
+    {
+      "name": "Charles Scribner's Sons",
+      "address": "New York, NY",
+      "website": ""
+    },
+    {
+      "name": "Bloomsbury",
+      "address": "London, UK",
+      "website": "https://www.bloomsbury.com"
+    },
+    {
+      "name": "Little, Brown and Company",
+      "address": "Boston, MA",
+      "website": "https://www.littlebrown.com"
+    },
+    {
+      "name": "Faber & Faber",
+      "address": "London, UK",
+      "website": "https://www.faber.co.uk"
+    },
+    {
+      "name": "George Allen & Unwin",
+      "address": "London, UK",
+      "website": ""
+    },
+    {
+      "name": "Ballantine Books",
+      "address": "New York, NY",
+      "website": ""
+    },
+    {
+      "name": "Smith, Elder & Co.",
+      "address": "London, UK",
+      "website": ""
+    },
+    {
+      "name": "Thomas Cautley Newby",
+      "address": "London, UK",
+      "website": ""
+    },
+    {
+      "name": "Geoffrey Bles",
+      "address": "London, UK",
+      "website": ""
+    },
+    {
+      "name": "Chatto & Windus",
+      "address": "London, UK",
+      "website": ""
+    },
+    {
+      "name": "Richard Bentley",
+      "address": "London, UK",
+      "website": ""
+    },
+    {
+      "name": "The Russian Messenger",
+      "address": "Moscow, Russia",
+      "website": ""
+    },
+    {
+      "name": "Ward, Lock & Co.",
+      "address": "London, UK",
+      "website": ""
+    },
+    {
+      "name": "Archibald Constable and Company",
+      "address": "Edinburgh, UK",
+      "website": ""
+    },
+    {
+      "name": "Lackington, Hughes, Harding, Mavor & Jones",
+      "address": "London, UK",
+      "website": ""
+    },
+    {
+      "name": "William Collins",
+      "address": "London, UK",
+      "website": "https://www.harpercollins.com"
+    },
+    {
+      "name": "Macmillan Publishers",
+      "address": "London, UK",
+      "website": "https://www.macmillan.com"
+    }
+  ],
+  "genres": [
+    {
+      "name": "Fiction",
+      "description": "Literary works that are products of imagination."
+    },
+    {
+      "name": "Dystopian Fiction",
+      "description": "Fiction that explores social and political structures in a dark, nightmare world."
+    },
+    {
+      "name": "Romance",
+      "description": "Genre focusing on romantic relationships."
+    },
+    {
+      "name": "Literary Fiction",
+      "description": "Fiction that focuses on character development and artistic expression."
+    },
+    {
+      "name": "Fantasy",
+      "description": "Fiction involving magical or supernatural elements."
+    },
+    {
+      "name": "Adventure Fiction",
+      "description": "Fiction featuring exciting journeys and quests."
+    },
+    {
+      "name": "Science Fiction",
+      "description": "Fiction dealing with advanced science and technology."
+    },
+    {
+      "name": "Gothic Fiction",
+      "description": "Fiction characterized by mystery, horror, and the supernatural."
+    },
+    {
+      "name": "Historical Fiction",
+      "description": "Fiction set in the past."
+    },
+    {
+      "name": "Psychological Fiction",
+      "description": "Fiction focusing on mental and emotional states."
+    },
+    {
+      "name": "Horror",
+      "description": "Fiction intended to frighten, unsettle, or create suspense."
+    },
+    {
+      "name": "Mystery",
+      "description": "Fiction dealing with puzzling crimes or unexplained events."
+    },
+    {
+      "name": "Thriller",
+      "description": "Fiction characterized by sustained suspense and excitement."
+    },
+    {
+      "name": "Biography",
+      "description": "Account of someone's life written by someone else."
+    },
+    {
+      "name": "Non-Fiction",
+      "description": "Literature based on facts and real events."
+    }
+  ],
+  "books": [
+    {
+      "title": "To Kill a Mockingbird",
+      "author_name": "Harper Lee",
+      "publisher_name": "J.B. Lippincott & Co.",
+      "genre_name": "Fiction",
+      "price": 12.99,
+      "quantity": 25,
+      "description": "A gripping tale of racial injustice and childhood innocence in the American South.",
+      "isbn": "978-0-06-112008-4",
+      "publishing_date": "1960-07-11",
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780061120084-L.jpg",
+      "cover_image": "uploads/covers/book_01.jpg"
+    },
+    {
+      "title": "1984",
+      "author_name": "George Orwell",
+      "publisher_name": "Secker & Warburg",
+      "genre_name": "Dystopian Fiction",
+      "price": 13.99,
+      "quantity": 30,
+      "description": "A dystopian social science fiction novel about totalitarianism and surveillance.",
+      "isbn": "978-0-452-28423-4",
+      "publishing_date": "1949-06-08",
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780452284234-L.jpg",
+      "cover_image": "uploads/covers/book_02.jpg"
+    },
+    {
+      "title": "Pride and Prejudice",
+      "author_name": "Jane Austen",
+      "publisher_name": "T. Egerton",
+      "genre_name": "Romance",
+      "price": 11.99,
+      "quantity": 20,
+      "description": "A romantic novel of manners written by Jane Austen in 1813.",
+      "isbn": "978-0-14-143951-8",
+      "publishing_date": "1813-01-28",
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg",
+      "cover_image": "uploads/covers/book_03.jpg"
+    },
+    {
+      "title": "The Great Gatsby",
+      "author_name": "F. Scott Fitzgerald",
+      "publisher_name": "Charles Scribner's Sons",
+      "genre_name": "Literary Fiction",
+      "price": 14.99,
+      "quantity": 15,
+      "description": "A classic American novel set in the Jazz Age on prosperous Long Island.",
+      "isbn": "978-0-7432-7356-5",
+      "publishing_date": "1925-04-10",
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780743273565-L.jpg",
+      "cover_image": "uploads/covers/book_04.jpg"
+    },
+    {
+      "title": "Harry Potter and the Philosopher's Stone",
+      "author_name": "J.K. Rowling",
+      "publisher_name": "Bloomsbury",
+      "genre_name": "Fantasy",
+      "price": 15.99,
+      "quantity": 50,
+      "description": "The first novel in the Harry Potter series and Rowling's debut novel.",
+      "isbn": "978-0-7475-3269-9",
+      "publishing_date": "1997-06-26",
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780747532699-L.jpg",
+      "cover_image": "uploads/covers/book_05.jpg"
+    },
+    {
+      "title": "The Catcher in the Rye",
+      "author_name": "J.D. Salinger",
+      "publisher_name": "Little, Brown and Company",
+      "genre_name": "Literary Fiction",
+      "price": 13.5,
+      "quantity": 18,
+      "description": "A controversial novel originally published for adults, it has since become popular with adolescent readers.",
+      "isbn": "978-0-316-76948-0",
+      "publishing_date": "1951-07-16",
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780316769488-L.jpg",
+      "cover_image": "uploads/covers/book_06.jpg"
+    },
+    {
+      "title": "Lord of the Flies",
+      "author_name": "William Golding",
+      "publisher_name": "Faber & Faber",
+      "genre_name": "Adventure Fiction",
+      "price": 12.5,
+      "quantity": 22,
+      "description": "A British allegorical novel about a group of British boys stuck on an uninhabited island.",
+      "isbn": "978-0-571-05686-2",
+      "publishing_date": "1954-09-17",
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780571056866-L.jpg",
+      "cover_image": "uploads/covers/book_07.jpg"
+    },
+    {
+      "title": "The Hobbit",
+      "author_name": "J.R.R. Tolkien",
+      "publisher_name": "George Allen & Unwin",
+      "genre_name": "Fantasy",
+      "price": 16.99,
+      "quantity": 35,
+      "description": "A children's fantasy novel by English author J. R. R. Tolkien.",
+      "isbn": "978-0-04-823147-4",
+      "publishing_date": "1937-09-21",
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg",
+      "cover_image": "uploads/covers/book_08.jpg"
+    },
+    {
+      "title": "Fahrenheit 451",
+      "author_name": "Ray Bradbury",
+      "publisher_name": "Ballantine Books",
+      "genre_name": "Science Fiction",
+      "price": 13.25,
+      "quantity": 28,
+      "description": "A dystopian novel about a future American society where books are outlawed.",
+      "isbn": "978-1-4516-7331-9",
+      "publishing_date": "1953-10-19",
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9781451673319-L.jpg",
+      "cover_image": "uploads/covers/book_09.jpg"
+    },
+    {
+      "title": "Jane Eyre",
+      "author_name": "Charlotte Brontë",
+      "publisher_name": "Smith, Elder & Co.",
+      "genre_name": "Gothic Fiction",
+      "price": 14.5,
+      "quantity": 16,
+      "description": "A Bildungsroman following the experiences of its eponymous heroine.",
+      "isbn": "978-0-14-144114-6",
+      "publishing_date": "1847-10-16",
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780141441146-L.jpg",
+      "cover_image": "uploads/covers/book_10.jpg"
+    },
+    {
+      "title": "Murder on the Orient Express",
+      "author_name": "Agatha Christie",
+      "publisher_name": "William Collins",
+      "genre_name": "Mystery",
+      "price": 13.99,
+      "quantity": 24,
+      "description": "A detective novel featuring the Belgian detective Hercule Poirot.",
+      "isbn": "978-0-00-711962-4",
+      "publishing_date": "1934-01-01",
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780007119622-L.jpg",
+      "cover_image": "uploads/covers/book_11.jpg"
+    },
+    {
+      "title": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+      "author_name": "C.S. Lewis",
+      "publisher_name": "Geoffrey Bles",
+      "genre_name": "Fantasy",
+      "price": 15.5,
+      "quantity": 40,
+      "description": "A fantasy novel for children by C. S. Lewis, published by Geoffrey Bles in 1950.",
+      "isbn": "978-0-06-023481-4",
+      "publishing_date": "1950-10-16",
+      "cover_url": "https://covers.openlibrary.org/b/isbn/9780060234812-L.jpg",
+      "cover_image": "uploads/covers/book_12.jpg"
+    }
+  ]
+}
