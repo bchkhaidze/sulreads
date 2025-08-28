@@ -64,9 +64,9 @@ class Book(Base):
     author = relationship("Author", back_populates="books")
     publisher = relationship("Publisher", back_populates="books")
     genre = relationship("Genre", back_populates="books")
-    cart_items = relationship("CartItem", back_populates="book")
-    order_items = relationship("OrderItem", back_populates="book")
-    reviews = relationship("Review", back_populates="book")
+    cart_items = relationship("CartItem", back_populates="book", cascade="all, delete-orphan")
+    order_items = relationship("OrderItem", back_populates="book", cascade="all, delete-orphan")
+    reviews = relationship("Review", back_populates="book", cascade="all, delete-orphan")
 
 
 class User(Base):

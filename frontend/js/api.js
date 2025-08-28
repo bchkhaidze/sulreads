@@ -228,8 +228,15 @@ class API {
     }
 
     async bulkUploadBooks(file) {
+        console.log('=== API DEBUG ===');
+        console.log('File in API call:', file);
+        console.log('File name:', file ? file.name : 'No file');
+        console.log('File size:', file ? file.size : 'No file');
+        
         const formData = new FormData();
         formData.append('file', file);
+        
+        console.log('FormData created, calling fetch...');
 
         return fetch(`${API_BASE_URL}/admin/books/bulk-upload`, {
             method: 'POST',
@@ -238,6 +245,9 @@ class API {
             },
             body: formData,
         }).then(response => {
+            console.log('Response status:', response.status);
+            console.log('Response ok:', response.ok);
+            
             if (!response.ok) {
                 throw new Error('Upload failed');
             }

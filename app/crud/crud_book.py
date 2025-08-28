@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Session, joinedload
-from sqlalchemy import and_, or_
+from sqlalchemy import and_, or_, text
 from app.models.models import Book, Author, Publisher, Genre
 from app.schemas.schemas import BookCreate, BookUpdate
 from typing import List, Optional
@@ -46,9 +46,25 @@ def update_book(db: Session, db_book: Book, book_update: BookUpdate) -> Book:
 def delete_book(db: Session, book_id: int) -> bool:
     book = db.query(Book).filter(Book.id == book_id).first()
     if book:
-        db.delete(book)
-        db.commit()
-        return True
+        try:
+            # Use raw SQL to delete related records to avoid SQLAlchemy session issues
+            # Delete cart items
+            db.execute(text("DELETE FROM cart_items WHERE book_id = :book_id"), {"book_id": book_id})
+            
+            # Delete order items
+            db.execute(text("DELETE FROM order_items WHERE book_id = :book_id"), {"book_id": book_id})
+            
+            # Delete reviews
+            db.execute(text("DELETE FROM reviews WHERE book_id = :book_id"), {"book_id": book_id})
+            
+            # Finally delete the book
+            db.delete(book)
+            db.commit()
+            return True
+        except Exception as e:
+            db.rollback()
+            print(f"Error deleting book {book_id}: {e}")
+            return False
     return False
 
 

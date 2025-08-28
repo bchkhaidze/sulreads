@@ -23,14 +23,19 @@ class AdminManager {
             btn.classList.remove('active');
         });
         
-        document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+        const tabBtn = document.querySelector(`[data-tab="${tab}"]`);
+        if (tabBtn) {
+            tabBtn.classList.add('active');
+        }
         
         this.currentTab = tab;
         this.loadTabContent(tab);
     }
 
     async loadDashboard() {
-        this.loadTabContent(this.currentTab);
+        // Always load books tab by default
+        this.currentTab = 'books';
+        this.loadTabContent('books');
     }
 
     async loadTabContent(tab) {
@@ -68,12 +73,18 @@ class AdminManager {
             api.getGenres()
         ]);
 
+        // Store books data for bulk operations
+        this.books = books;
+
         content.innerHTML = `
             <div class="admin-section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                 <h3>Books Management</h3>
                 <div style="display: flex; gap: 12px;">
                     <button class="btn btn-secondary" onclick="adminManager.showBulkUploadModal()">
                         <i class="fas fa-upload"></i> Bulk Upload
+                    </button>
+                    <button class="btn btn-danger" onclick="adminManager.deleteSelectedBooks()" id="deleteSelectedBtn" style="display: none;">
+                        <i class="fas fa-trash"></i> Delete Selected
                     </button>
                     <button class="btn btn-primary" onclick="adminManager.showAddBookModal()">
                         <i class="fas fa-plus"></i> Add Book
@@ -85,6 +96,9 @@ class AdminManager {
                 <table style="width: 100%; border-collapse: collapse;">
                     <thead style="background: #f8fafc;">
                         <tr>
+                            <th style="padding: 12px; text-align: center; border-bottom: 1px solid #e2e8f0; width: 40px;">
+                                <input type="checkbox" id="selectAllBooks" onchange="adminManager.toggleSelectAll(this.checked)">
+                            </th>
                             <th style="padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0;">Title</th>
                             <th style="padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0;">Author</th>
                             <th style="padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0;">Genre</th>
@@ -95,7 +109,10 @@ class AdminManager {
                     </thead>
                     <tbody>
                         ${books.map(book => `
-                            <tr style="border-bottom: 1px solid #f1f5f9;">
+                            <tr style="border-bottom: 1px solid #f1f5f9;" data-book-id="${book.id}">
+                                <td style="padding: 12px; text-align: center;">
+                                    <input type="checkbox" class="book-checkbox" value="${book.id}" onchange="adminManager.updateDeleteButton()">
+                                </td>
                                 <td style="padding: 12px;">
                                     <div style="font-weight: 500;">${book.title}</div>
                                     <div style="font-size: 12px; color: #64748b;">${book.isbn || 'No ISBN'}</div>
@@ -286,7 +303,8 @@ class AdminManager {
     showAddBookModal() {
         const modalBody = document.getElementById('modalBody');
         
-        modalBody.innerHTML = `
+        // Store the add book modal content for restoration
+        this.addBookModalContent = `
             <h2 style="margin-bottom: 20px;">Add New Book</h2>
             <form id="addBookForm">
                 <div class="form-group">
@@ -374,34 +392,8 @@ class AdminManager {
             </form>
         `;
 
-        document.getElementById('addBookForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const formData = new FormData(e.target);
-            const bookData = {
-                title: formData.get('title'),
-                author_id: parseInt(formData.get('author_id')),
-                publisher_id: parseInt(formData.get('publisher_id')),
-                genre_id: parseInt(formData.get('genre_id')),
-                price: parseFloat(formData.get('price')),
-                quantity: parseInt(formData.get('quantity')),
-                isbn: formData.get('isbn'),
-                description: formData.get('description'),
-            };
-
-            try {
-                authManager.showLoading();
-                await api.createBook(bookData);
-                authManager.hideModal();
-                authManager.showSuccessMessage('Book added successfully!');
-                this.loadBooksTab(document.getElementById('adminContent'));
-            } catch (error) {
-                authManager.showErrorMessage(error.message);
-            } finally {
-                authManager.hideLoading();
-            }
-        });
-
+        modalBody.innerHTML = this.addBookModalContent;
+        this.bindAddBookFormEvents();
         authManager.showModal();
     }
 
@@ -434,7 +426,13 @@ class AdminManager {
                 <div class="form-group">
                     <label for="uploadFile">Select File (CSV or JSON):</label>
                     <input type="file" id="uploadFile" name="file" accept=".csv,.json" required 
-                        style="width: 100%; padding: 12px; border: 2px dashed #e2e8f0; border-radius: 8px; text-align: center;">
+                        style="width: 100%; padding: 12px; border: 2px dashed #e2e8f0; border-radius: 8px; text-align: center;"
+                        onchange="adminManager.previewFile(this)">
+                </div>
+                
+                <div id="filePreview" style="display: none; margin-top: 16px;">
+                    <h4 style="margin-bottom: 12px; color: #374151;">File Preview</h4>
+                    <div id="previewContent" style="background: #f9fafb; padding: 12px; border-radius: 6px; max-height: 200px; overflow-y: auto; font-family: monospace; font-size: 12px;"></div>
                 </div>
                 
                 <div style="display: flex; gap: 12px; margin-top: 20px;">
@@ -454,6 +452,12 @@ class AdminManager {
             const formData = new FormData(e.target);
             const file = formData.get('file');
 
+            console.log('=== FRONTEND DEBUG ===');
+            console.log('File object:', file);
+            console.log('File name:', file ? file.name : 'No file');
+            console.log('File size:', file ? file.size : 'No file');
+            console.log('File type:', file ? file.type : 'No file');
+
             if (!file) {
                 authManager.showErrorMessage('Please select a file');
                 return;
@@ -461,7 +465,9 @@ class AdminManager {
 
             try {
                 authManager.showLoading();
+                console.log('Calling api.bulkUploadBooks with file:', file);
                 const result = await api.bulkUploadBooks(file);
+                console.log('API response:', result);
                 authManager.hideModal();
                 authManager.showSuccessMessage(`Successfully uploaded ${result.created_count} books!`);
                 
@@ -471,6 +477,7 @@ class AdminManager {
                 
                 this.loadBooksTab(document.getElementById('adminContent'));
             } catch (error) {
+                console.error('Upload error:', error);
                 authManager.showErrorMessage(error.message);
             } finally {
                 authManager.hideLoading();
@@ -500,7 +507,9 @@ class AdminManager {
             authManager.showLoading();
             await api.deleteBook(bookId);
             authManager.showSuccessMessage('Book deleted successfully!');
-            this.loadBooksTab(document.getElementById('adminContent'));
+            
+            // Refresh the entire books tab to ensure UI is in sync with database
+            await this.loadBooksTab(document.getElementById('adminContent'));
         } catch (error) {
             authManager.showErrorMessage(error.message);
         } finally {
@@ -508,8 +517,68 @@ class AdminManager {
         }
     }
 
+    toggleSelectAll(checked) {
+        const checkboxes = document.querySelectorAll('.book-checkbox');
+        checkboxes.forEach(checkbox => {
+            checkbox.checked = checked;
+        });
+        this.updateDeleteButton();
+    }
+
+    updateDeleteButton() {
+        const checkboxes = document.querySelectorAll('.book-checkbox:checked');
+        const deleteBtn = document.getElementById('deleteSelectedBtn');
+        
+        if (checkboxes.length > 0) {
+            deleteBtn.style.display = 'inline-block';
+            deleteBtn.textContent = `Delete Selected (${checkboxes.length})`;
+        } else {
+            deleteBtn.style.display = 'none';
+        }
+    }
+
+    async deleteSelectedBooks() {
+        const checkboxes = document.querySelectorAll('.book-checkbox:checked');
+        const selectedIds = Array.from(checkboxes).map(cb => parseInt(cb.value));
+        
+        if (selectedIds.length === 0) {
+            authManager.showErrorMessage('No books selected for deletion');
+            return;
+        }
+
+        const confirmMessage = selectedIds.length === 1 
+            ? 'Are you sure you want to delete this book?' 
+            : `Are you sure you want to delete ${selectedIds.length} books?`;
+
+        if (!confirm(confirmMessage)) {
+            return;
+        }
+
+        try {
+            authManager.showLoading();
+            
+            // Delete books one by one
+            for (const bookId of selectedIds) {
+                await api.deleteBook(bookId);
+            }
+            
+            authManager.showSuccessMessage(`Successfully deleted ${selectedIds.length} book(s)!`);
+            
+            // Refresh the entire books tab to ensure UI is in sync with database
+            await this.loadBooksTab(document.getElementById('adminContent'));
+            
+        } catch (error) {
+            authManager.showErrorMessage(`Error deleting books: ${error.message}`);
+        } finally {
+            authManager.hideLoading();
+        }
+    }
+
     showAddAuthorModal() {
         const modalBody = document.getElementById('modalBody');
+        
+        // Store the current modal content to restore it later
+        const currentContent = modalBody.innerHTML;
         
         modalBody.innerHTML = `
             <h2 style="margin-bottom: 20px;">Add New Author</h2>
@@ -526,7 +595,7 @@ class AdminManager {
                 </div>
                 
                 <div style="display: flex; gap: 12px; margin-top: 20px;">
-                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="authManager.hideModal()">
+                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="adminManager.restoreAddBookModal()">
                         Cancel
                     </button>
                     <button type="submit" class="btn btn-primary" style="flex: 1;">
@@ -553,7 +622,8 @@ class AdminManager {
                 this.authors.push(newAuthor);
                 this.updateAuthorDropdown();
                 
-                authManager.hideModal();
+                // Restore the add book modal instead of closing
+                this.restoreAddBookModal();
                 authManager.showSuccessMessage('Author added successfully!');
             } catch (error) {
                 authManager.showErrorMessage(error.message);
@@ -561,12 +631,13 @@ class AdminManager {
                 authManager.hideLoading();
             }
         });
-
-        authManager.showModal();
     }
 
     showAddPublisherModal() {
         const modalBody = document.getElementById('modalBody');
+        
+        // Store the current modal content to restore it later
+        const currentContent = modalBody.innerHTML;
         
         modalBody.innerHTML = `
             <h2 style="margin-bottom: 20px;">Add New Publisher</h2>
@@ -589,7 +660,7 @@ class AdminManager {
                 </div>
                 
                 <div style="display: flex; gap: 12px; margin-top: 20px;">
-                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="authManager.hideModal()">
+                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="adminManager.restoreAddBookModal()">
                         Cancel
                     </button>
                     <button type="submit" class="btn btn-primary" style="flex: 1;">
@@ -617,7 +688,8 @@ class AdminManager {
                 this.publishers.push(newPublisher);
                 this.updatePublisherDropdown();
                 
-                authManager.hideModal();
+                // Restore the add book modal instead of closing
+                this.restoreAddBookModal();
                 authManager.showSuccessMessage('Publisher added successfully!');
             } catch (error) {
                 authManager.showErrorMessage(error.message);
@@ -625,12 +697,13 @@ class AdminManager {
                 authManager.hideLoading();
             }
         });
-
-        authManager.showModal();
     }
 
     showAddGenreModal() {
         const modalBody = document.getElementById('modalBody');
+        
+        // Store the current modal content to restore it later
+        const currentContent = modalBody.innerHTML;
         
         modalBody.innerHTML = `
             <h2 style="margin-bottom: 20px;">Add New Genre</h2>
@@ -647,7 +720,7 @@ class AdminManager {
                 </div>
                 
                 <div style="display: flex; gap: 12px; margin-top: 20px;">
-                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="authManager.hideModal()">
+                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="adminManager.restoreAddBookModal()">
                         Cancel
                     </button>
                     <button type="submit" class="btn btn-primary" style="flex: 1;">
@@ -674,7 +747,8 @@ class AdminManager {
                 this.genres.push(newGenre);
                 this.updateGenreDropdown();
                 
-                authManager.hideModal();
+                // Restore the add book modal instead of closing
+                this.restoreAddBookModal();
                 authManager.showSuccessMessage('Genre added successfully!');
             } catch (error) {
                 authManager.showErrorMessage(error.message);
@@ -682,8 +756,6 @@ class AdminManager {
                 authManager.hideLoading();
             }
         });
-
-        authManager.showModal();
     }
 
     updateAuthorDropdown() {
@@ -716,6 +788,136 @@ class AdminManager {
                 this.genres.map(genre => 
                     `<option value="${genre.id}" ${selectedValue == genre.id ? 'selected' : ''}>${genre.name}</option>`
                 ).join('');
+        }
+    }
+
+    restoreAddBookModal() {
+        const modalBody = document.getElementById('modalBody');
+        if (this.addBookModalContent) {
+            modalBody.innerHTML = this.addBookModalContent;
+            this.bindAddBookFormEvents();
+        }
+    }
+
+    previewFile(input) {
+        const file = input.files[0];
+        if (!file) return;
+        
+        const previewDiv = document.getElementById('filePreview');
+        const previewContent = document.getElementById('previewContent');
+        
+        if (file.name.endsWith('.json')) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const jsonData = JSON.parse(e.target.result);
+                    let booksData = [];
+                    let structure = '';
+                    
+                    if (Array.isArray(jsonData)) {
+                        booksData = jsonData;
+                        structure = 'Direct array of books';
+                    } else if (jsonData.books && Array.isArray(jsonData.books)) {
+                        booksData = jsonData.books;
+                        structure = 'Nested structure with "books" key';
+                    } else {
+                        previewContent.innerHTML = '❌ Invalid JSON structure. Expected array of books or object with "books" key.';
+                        previewDiv.style.display = 'block';
+                        return;
+                    }
+                    
+                    let preview = `📁 File: ${file.name}\n`;
+                    preview += `📊 Structure: ${structure}\n`;
+                    preview += `📚 Books found: ${booksData.length}\n\n`;
+                    
+                    // Show first 3 books as preview
+                    preview += '📖 Sample books:\n';
+                    booksData.slice(0, 3).forEach((book, idx) => {
+                        preview += `\n${idx + 1}. ${book.title || 'No title'}\n`;
+                        preview += `   Author: ${book.author_name || 'No author'}\n`;
+                        preview += `   Publisher: ${book.publisher_name || 'No publisher'}\n`;
+                        preview += `   Genre: ${book.genre_name || 'No genre'}\n`;
+                        preview += `   Price: $${book.price || 'No price'}\n`;
+                        preview += `   Quantity: ${book.quantity || 0}\n`;
+                    });
+                    
+                    if (booksData.length > 3) {
+                        preview += `\n... and ${booksData.length - 3} more books`;
+                    }
+                    
+                    previewContent.innerHTML = preview.replace(/\n/g, '<br>');
+                    previewDiv.style.display = 'block';
+                    
+                } catch (error) {
+                    previewContent.innerHTML = `❌ Error parsing JSON: ${error.message}`;
+                    previewDiv.style.display = 'block';
+                }
+            };
+            reader.readAsText(file);
+        } else if (file.name.endsWith('.csv')) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const lines = e.target.result.split('\n');
+                const headers = lines[0].split(',');
+                const dataLines = lines.slice(1).filter(line => line.trim());
+                
+                let preview = `📁 File: ${file.name}\n`;
+                preview += `📊 Structure: CSV file\n`;
+                preview += `📚 Books found: ${dataLines.length}\n\n`;
+                preview += `📋 Headers: ${headers.join(', ')}\n\n`;
+                
+                // Show first 3 rows as preview
+                preview += '📖 Sample data:\n';
+                dataLines.slice(0, 3).forEach((line, idx) => {
+                    const values = line.split(',');
+                    preview += `\n${idx + 1}. ${values[0] || 'No title'}\n`;
+                    if (values[1]) preview += `   Author: ${values[1]}\n`;
+                    if (values[2]) preview += `   Publisher: ${values[2]}\n`;
+                    if (values[3]) preview += `   Genre: ${values[3]}\n`;
+                    if (values[4]) preview += `   Price: $${values[4]}\n`;
+                });
+                
+                if (dataLines.length > 3) {
+                    preview += `\n... and ${dataLines.length - 3} more rows`;
+                }
+                
+                previewContent.innerHTML = preview.replace(/\n/g, '<br>');
+                previewDiv.style.display = 'block';
+            };
+            reader.readAsText(file);
+        }
+    }
+
+    bindAddBookFormEvents() {
+        const form = document.getElementById('addBookForm');
+        if (form) {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const formData = new FormData(e.target);
+                const bookData = {
+                    title: formData.get('title'),
+                    author_id: parseInt(formData.get('author_id')),
+                    publisher_id: parseInt(formData.get('publisher_id')),
+                    genre_id: parseInt(formData.get('genre_id')),
+                    price: parseFloat(formData.get('price')),
+                    quantity: parseInt(formData.get('quantity')),
+                    isbn: formData.get('isbn'),
+                    description: formData.get('description'),
+                };
+
+                try {
+                    authManager.showLoading();
+                    await api.createBook(bookData);
+                    authManager.hideModal();
+                    authManager.showSuccessMessage('Book added successfully!');
+                    this.loadBooksTab(document.getElementById('adminContent'));
+                } catch (error) {
+                    authManager.showErrorMessage(error.message);
+                } finally {
+                    authManager.hideLoading();
+                }
+            });
         }
     }
 }

@@ -134,7 +134,12 @@ class AuthManager {
             
             // Refresh cart and check admin status
             await cartManager.loadCart();
-            this.checkAdminStatus();
+            await this.checkAdminStatus();
+            
+            // If user is admin, show admin panel directly
+            if (this.currentUser.isAdmin) {
+                this.showAdminPanel();
+            }
             
         } catch (error) {
             this.showErrorMessage(error.message);
@@ -183,9 +188,15 @@ class AuthManager {
         cartManager.clearCartUI();
         this.showSuccessMessage('Logged out successfully!');
         
-        // Hide admin section if visible
+        // Hide admin section if visible and show customer view
         document.getElementById('adminSection').style.display = 'none';
         document.getElementById('heroSection').style.display = 'block';
+        document.getElementById('booksSection').style.display = 'block';
+        
+        // Reload books
+        if (window.app) {
+            app.loadBooks();
+        }
     }
 
     updateUI() {
@@ -211,8 +222,10 @@ class AuthManager {
             const analytics = await api.getAnalytics();
             this.currentUser.isAdmin = true;
             this.showAdminButton();
+            return true;
         } catch (error) {
             this.currentUser.isAdmin = false;
+            return false;
         }
     }
 
@@ -236,11 +249,23 @@ class AuthManager {
 
     showAdminPanel() {
         document.getElementById('heroSection').style.display = 'none';
+        document.getElementById('booksSection').style.display = 'none';
         document.getElementById('adminSection').style.display = 'block';
         
         // Load admin data
         if (window.adminManager) {
             adminManager.loadDashboard();
+        }
+    }
+
+    showCustomerView() {
+        document.getElementById('adminSection').style.display = 'none';
+        document.getElementById('heroSection').style.display = 'block';
+        document.getElementById('booksSection').style.display = 'block';
+        
+        // Reload books
+        if (window.app) {
+            app.loadBooks();
         }
     }
 

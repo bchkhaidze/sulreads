@@ -1,0 +1,54 @@
+{
+  "books": [
+    {
+      "title": "To Kill a Mockingbird",
+      "author_name": "Harper Lee",
+      "publisher_name": "J.B. Lippincott & Co.",
+      "genre_name": "Fiction",
+      "price": 12.99,
+      "quantity": 25,
+      "description": "A gripping tale of racial injustice and childhood innocence in the American South.",
+      "isbn": "978-0-06-112008-4"
+    },
+    {
+      "title": "1984",
+      "author_name": "George Orwell",
+      "publisher_name": "Secker & Warburg",
+      "genre_name": "Dystopian Fiction",
+      "price": 13.99,
+      "quantity": 30,
+      "description": "A dystopian social science fiction novel about totalitarianism and surveillance.",
+      "isbn": "978-0-452-28423-4"
+    },
+    {
+      "title": "Pride and Prejudice",
+      "author_name": "Jane Austen",
+      "publisher_name": "T. Egerton",
+      "genre_name": "Romance",
+      "price": 11.99,
+      "quantity": 20,
+      "description": "A romantic novel of manners written by Jane Austen in 1813.",
+      "isbn": "978-0-14-143951-8"
+    },
+    {
+      "title": "The Great Gatsby",
+      "author_name": "F. Scott Fitzgerald",
+      "publisher_name": "Charles Scribner's Sons",
+      "genre_name": "Literary Fiction",
+      "price": 14.99,
+      "quantity": 15,
+      "description": "A classic American novel set in the Jazz Age on prosperous Long Island.",
+      "isbn": "978-0-7432-7356-5"
+    },
+    {
+      "title": "Harry Potter and the Philosopher's Stone",
+      "author_name": "J.K. Rowling",
+      "publisher_name": "Bloomsbury",
+      "genre_name": "Fantasy",
+      "price": 15.99,
+      "quantity": 50,
+      "description": "The first novel in the Harry Potter series and Rowling's debut novel.",
+      "isbn": "978-0-7475-3269-9"
+    }
+  ]
+}
